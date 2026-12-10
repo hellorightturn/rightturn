@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* Single-source brand color tokens */
+  --color-brand-primary: #008567;
+  /* Emerald */
+  --color-brand-primary-hover: #006b52;
+  /* Emerald dark */
+  --color-brand-accent: #2457FF;
+  /* Cobalt */
+  --color-brand-accent-hover: #1a43cc;
+  /* Cobalt dark */
+  --color-brand-surface: #FFFFFF;
+  /* White */
+
+  /* Hero ambient mesh tokens (matching reference left-cool / right-warm wash) */
+  --color-hero-glow-left: #c59b76;
+  --color-hero-glow-right: #FFF1DC;
+
+  /* Single-source font tokens */
+  --font-heading: var(--font-poppins), sans-serif;
+  --font-body: var(--font-open-sans), sans-serif;
+
+
+
+}
+
+@keyframes rt-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes rt-marquee-right {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rt-marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: var(--marquee-gap, 1rem);
+  padding-right: var(--marquee-gap, 1rem);
+  will-change: transform;
+  animation: rt-marquee-left var(--marquee-duration, 32s) linear infinite;
+}
+
+.rt-marquee-track-reverse {
+  animation-name: rt-marquee-right;
+}
+
+.group:hover .rt-marquee-pause-on-hover {
+  animation-play-state: paused;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-brand-surface);
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
