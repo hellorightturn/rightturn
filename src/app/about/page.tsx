@@ -74,16 +74,6 @@ export default function AboutPage() {
           <Reveal delay={0.16}>
             <div className="mt-14 rounded-3xl border border-slate-200 bg-slate-50/70 p-7 sm:p-10">
               <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-4">
-                  <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-brand-surface shadow-sm">
-                    <img
-                      src="/Raj.png"
-                      alt="Raj, Founder of Right Turn"
-                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-                    />
-                  </div>
-                </div>
-
                 <div className="lg:col-span-8">
                   <span className="text-xs font-semibold tracking-wider text-brand-accent uppercase">
                     Founder Perspective
@@ -119,6 +109,17 @@ export default function AboutPage() {
                     </Link>
                   </div>
                 </div>
+                <div className="lg:col-span-4">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-brand-surface shadow-sm">
+                    <img
+                      src="/Raj.png"
+                      alt="Raj, Founder of Right Turn"
+                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+
+
               </div>
             </div>
           </Reveal>
@@ -143,9 +144,9 @@ export default function AboutPage() {
                 key={item.title}
                 className="rounded-2xl border border-slate-800 bg-slate-900/80 p-7 transition hover:border-brand-primary"
               >
-                <span className="font-heading text-sm font-bold text-brand-primary">
+                {/* <span className="font-heading text-sm font-bold text-brand-primary">
                   0{idx + 1}
-                </span>
+                </span> */}
                 <h3 className="mt-2 text-xl font-bold text-brand-surface">
                   {item.title}
                 </h3>

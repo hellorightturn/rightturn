@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+
 const CLIENT_LOGOS = [
   { name: "AK Brothers Chemical", file: "AK-Brothers-Chemical.png" },
   { name: "AKCO", file: "AKCO.png" },
@@ -23,7 +24,7 @@ export default function LogoStrip() {
   const repeated = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
-    <div className="overflow-hidden border-y border-slate-200/80 bg-cyan-700/40 py-6">
+    <div className="overflow-hidden border-y border-slate-200/80  py-6">
       <motion.div
         className="flex w-max items-center gap-12"
         animate={{ x: ["0%", "-50%"] }}

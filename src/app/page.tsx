@@ -2,7 +2,22 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Eye,
+  Users,
+  Magnet,
+  IndianRupee,
+  Compass,
+  Wallet,
+  Layers,
+  Target,
+  Share2,
+  Megaphone,
+  Clapperboard,
+} from "lucide-react";
 import { useLeadModal } from "../context/ModalContext";
 import {
   HOME_STATS,
@@ -13,6 +28,24 @@ import {
 import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 import LogoStrip from "../components/LogoStrip";
 import TestimonialMarquee from "../components/TestimonialMarquee";
+
+export type StatIconKey = "views" | "followers" | "leads" | "revenue";
+
+const STAT_ICONS: Record<StatIconKey, React.ElementType> = {
+  views: Eye,
+  followers: Users,
+  leads: Magnet,
+  revenue: IndianRupee,
+};
+const PAIN_POINT_ICONS = [Compass, Wallet, Layers, Target];
+const OFFER_ICONS: Record<string, React.ElementType> = {
+  "social-media": Share2,
+  "paid-ads": Megaphone,
+  "content-creation": Clapperboard,
+  content: Clapperboard,
+};
+
+const OFFER_FALLBACK_ICONS = [Share2, Megaphone, Clapperboard];
 
 export default function HomePage() {
   const { openModal } = useLeadModal();
@@ -76,7 +109,7 @@ export default function HomePage() {
             </div>
 
             <Reveal delay={0.15} className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl  p-2  sm:p-3">
+              <div className="overflow-hidden rounded-3xl p-2 sm:p-3">
                 <img
                   src="/HeroSection.png"
                   alt="Right Turn creative direction, social media, and campaign showcase"
@@ -86,21 +119,37 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          {/* COMPACT STATS BAR */}
+          {/* COMPACT STATS BAR WITH ICONS */}
           <StaggerGrid className="mt-14 grid grid-cols-2 gap-3 text-center sm:gap-4 lg:grid-cols-4">
-            {HOME_STATS.map((stat) => (
-              <StaggerItem
-                key={stat.label}
-                className="rounded-2xl border border-slate-200/80 bg-brand-surface/80 p-5 backdrop-blur-xs transition hover:scale-105 hover:border-brand-primary/40 hover:bg-brand-accent/5 hover:shadow-md"
-              >
-                <div className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl">
-                  {stat.value}
-                </div>
-                <p className="mt-1 text-xs font-semibold text-slate-600 sm:text-sm">
-                  {stat.label}
-                </p>
-              </StaggerItem>
-            ))}
+            {HOME_STATS.map((stat, index) => {
+              const fallbackIcons: StatIconKey[] = [
+                "views",
+                "followers",
+                "leads",
+                "revenue",
+              ];
+              const iconKey =
+                ("icon" in stat && (stat.icon as StatIconKey)) ||
+                fallbackIcons[index % fallbackIcons.length];
+              const IconComponent = STAT_ICONS[iconKey];
+
+              return (
+                <StaggerItem
+                  key={stat.label}
+                  className="group rounded-2xl border border-slate-200/80 bg-brand-surface/80 p-5 backdrop-blur-xs transition hover:scale-105 hover:border-brand-primary/40 hover:bg-brand-accent/5 hover:shadow-md"
+                >
+                  <div className="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-brand-surface">
+                    <IconComponent className="h-5 w-5" />
+                  </div>
+                  <div className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl">
+                    {stat.value}
+                  </div>
+                  <p className="mt-1 text-xs font-semibold text-slate-600 sm:text-sm">
+                    {stat.label}
+                  </p>
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
 
           {/* DIVIDER WITH CENTERED TRUST CAPTION */}
@@ -121,34 +170,63 @@ export default function HomePage() {
       <section className="px-4 py-20 sm:px-6 md:py-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            <span className="text-xs font-semibold tracking-wider text-brand-accent uppercase">
+              Common Bottlenecks
+            </span>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
               Does any of this sound familiar?
             </h2>
           </Reveal>
 
           <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2">
-            {PAIN_POINTS.map((item) => (
-              <StaggerItem
-                key={item.title}
-                className="cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/60 p-7 transition hover:scale-105 hover:border-brand-accent/40 hover:bg-brand-primary/70 hover:shadow-md"
-              >
-                <h3 className="text-xl font-bold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  {item.description}
-                </p>
-              </StaggerItem>
-            ))}
+            {PAIN_POINTS.map((item, index) => {
+              const IconComponent =
+                PAIN_POINT_ICONS[index % PAIN_POINT_ICONS.length];
+
+              return (
+                <StaggerItem
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/50 hover:bg-brand-surface hover:shadow-lg"
+                >
+                  {/* Subtle top highlight bar on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-primary to-brand-accent transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-brand-surface">
+                      <IconComponent className="h-5 w-5" />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-lg font-bold text-slate-950 transition-colors duration-300 group-hover:text-brand-primary sm:text-xl">
+                          {item.title}
+                        </h3>
+                        {/* <span className="font-heading text-xs font-bold text-slate-400 transition-colors duration-300 group-hover:text-brand-accent">
+                          0{index + 1}
+                        </span> */}
+                      </div>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
 
           <Reveal delay={0.15} className="mt-10">
             <button
               type="button"
               onClick={() => openModal()}
-              className="cursor-pointer rounded-lg bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-surface transition hover:bg-brand-accent-hover"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-surface shadow-xs transition-all duration-300 hover:bg-brand-accent-hover hover:shadow-md"
             >
-              Here comes the Rightturn
+              <span>Here comes the Rightturn</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </Reveal>
         </div>
@@ -206,36 +284,43 @@ export default function HomePage() {
           </Reveal>
 
           <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
-            {SERVICES_DETAIL.map((service) => (
-              <StaggerItem
-                key={service.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-brand-surface p-7 shadow-xs transition hover:-translate-y-1 hover:scale-105 hover:border-brand-primary hover:shadow-lg"
-              >
-                <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-slate-950">
-                    {service.title === "Content Creation"
-                      ? "Content"
-                      : service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {service.shortDesc}
-                  </p>
-                </div>
+            {SERVICES_DETAIL.map((service, index) => {
+              const IconComponent =
+                OFFER_ICONS[service.id] ||
+                OFFER_ICONS[service.title.toLowerCase()] ||
+                OFFER_FALLBACK_ICONS[index % OFFER_FALLBACK_ICONS.length];
 
-                <div className="mt-6 border-t border-slate-100 pt-4">
-                  <Link
-                    href={`/services#${service.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent"
-                  >
-                    Learn more
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </StaggerItem>
-            ))}
+              return (
+                <StaggerItem
+                  key={service.id}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-brand-surface p-7 shadow-xs transition hover:-translate-y-1 hover:scale-105 hover:border-brand-primary hover:shadow-lg"
+                >
+                  <div>
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-brand-surface">
+                      <IconComponent className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-5 text-xl font-bold text-slate-950">
+                      {service.title === "Content Creation"
+                        ? "Content"
+                        : service.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      {service.shortDesc}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-slate-100 pt-4">
+                    <Link
+                      href={`/services#${service.id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent"
+                    >
+                      Learn more
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
 
           <Reveal delay={0.15} className="mt-10">
